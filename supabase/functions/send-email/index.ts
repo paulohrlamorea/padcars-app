@@ -4,8 +4,17 @@ const corsHeaders = {
 };
 
 Deno.serve(async (req: Request) => {
+  // Responde requisições de preflight (CORS)
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders });
+  }
+
+  // Aceita apenas método POST
+  if (req.method !== "POST") {
+    return new Response(
+      JSON.stringify({ error: "Método não permitido. Use POST." }),
+      { status: 405, headers: { ...corsHeaders, "Content-Type": "application/json" } }
+    );
   }
 
   try {
@@ -29,7 +38,7 @@ Deno.serve(async (req: Request) => {
     }
 
     const apiKey = Deno.env.get("RESEND_API_KEY");
-    const from = Deno.env.get("EMAIL_FROM") || "PADCAR'S <onboarding@resend.dev>";
+    const from = Deno.env.get("EMAIL_FROM") || "Só uma Olhadinha <onboarding@resend.dev>";
 
     if (!apiKey) {
       return new Response(
@@ -52,7 +61,14 @@ Deno.serve(async (req: Request) => {
       }),
     });
 
-    const data = await response.json();
+    const rawText = await response.text();
+    let data: unknown;
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      data = { raw: rawText };
+    }
+
     console.log("Resend status:", response.status, "data:", JSON.stringify(data));
     return new Response(JSON.stringify(data), {
       status: response.status,

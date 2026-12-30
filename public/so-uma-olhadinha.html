@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Só uma Olhadinha — Inteligência Automotiva em um só lugar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            petrol: {
+              DEFAULT: '#0D252F',
+              light: '#163846',
+              dark: '#08181F',
+            },
+            emeraldAction: {
+              DEFAULT: '#047857',
+              hover: '#065F46',
+              soft: '#ECFDF5',
+            },
+            cyanTech: {
+              DEFAULT: '#0EA5E9',
+              dark: '#0284C7',
+              soft: '#E0F2FE',
+              ice: '#F0F9FF',
+            },
+            ice: '#F4F7F9',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0D252F;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Flutuação sutil para o mockup */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+
+    /* Pulso do selo online */
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.2); }
+    }
+    .pulse-dot {
+      animation: pulseDot 2s infinite;
+    }
+
+    /* Efeito de revelação suave */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gradiente sutil de fundo */
+    .hero-bg {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(14, 165, 233, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 88% 15%, rgba(4, 120, 87, 0.12) 0%, transparent 38%),
+        linear-gradient(180deg, #F8FBFD 0%, #FFFFFF 100%);
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden selection:bg-cyanTech/20 selection:text-petrol">
+
+  <!-- NAVBAR PREMIUM -->
+  <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Logo -->
+      <a href="#topo" class="flex items-center gap-3 group focus:outline-none">
+        <img
+          src="/logo-so-uma-olhadinha.png"
+          alt="Só uma Olhadinha"
+          class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl object-contain group-hover:scale-105 transition-transform"
+          onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+        />
+        <svg class="hidden w-10 h-10 sm:w-11 sm:h-11 group-hover:scale-105 transition-transform" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M31.5 31.5L42.5 42.5" stroke="#0D252F" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M33.5 33.5L41.5 41.5" stroke="#047857" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="15" fill="#F4F7F9" stroke="#0D252F" stroke-width="3"/>
+          <circle cx="20" cy="20" r="5.5" fill="#0D252F"/>
+          <circle cx="20" cy="20" r="2.2" fill="#FFFFFF"/>
+        </svg>
+        <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-petrol">
+          Só uma <span class="text-emeraldAction">Olhadinha</span><span class="inline-block w-1.5 h-1.5 rounded-full bg-cyanTech ml-0.5 mb-0.5"></span>
+        </span>
+      </a>
+
+      <!-- Links Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600">
+        <a href="#como-funciona" class="hover:text-petrol transition">Como funciona</a>
+        <a href="#recursos" class="hover:text-petrol transition">Recursos</a>
+        <a href="#radar" class="hover:text-petrol transition">Radar de Preços</a>
+        <a href="#parceiros" class="hover:text-petrol transition">Para Lojas e Mecânicos</a>
+      </nav>
+
+      <!-- Ações -->
+      <div class="flex items-center gap-2.5">
+        <a href="#parceiros" class="hidden sm:inline-flex px-4 py-2 rounded-xl text-sm font-bold text-petrol hover:bg-ice transition">
+          Sou Parceiro
+        </a>
+        <button onclick="openAppAction()" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-emeraldAction hover:bg-emeraldAction-hover text-white text-xs sm:text-sm font-bold shadow-lg shadow-emeraldAction/20 transition active:scale-95">
+          Acessar o App
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="topo" class="hero-bg pt-12 sm:pt-20 pb-20 sm:pb-28 border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+      <!-- Texto Principal -->
+      <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs font-bold text-petrol">
+          <span class="w-2 h-2 rounded-full bg-emeraldAction pulse-dot"></span>
+          Carros • Motos (inclusive elétricas) • Caminhões
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-black tracking-tight text-petrol leading-[1.08]">
+          Encontre a peça <span class="text-emeraldAction">exata</span> do seu veículo em segundos.
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl mx-auto lg:mx-0">
+          Pesquise por <strong>placa, veículo, código OEM, voz ou foto</strong>. Compare preços no Radar, entenda o problema na Garagem e conecte-se direto com lojas e mecânicos de confiança.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+          <button onclick="openAppAction()" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-emeraldAction hover:bg-emeraldAction-hover text-white font-bold text-base shadow-xl shadow-emeraldAction/25 flex items-center justify-center gap-2 transition active:scale-[0.98]">
+            Começar agora grátis
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+          <a href="#como-funciona" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white hover:bg-ice border border-slate-200 text-petrol font-bold text-base flex items-center justify-center gap-2 transition">
+            Ver como funciona
+          </a>
+        </div>
+
+        <!-- Micro provas de valor -->
+        <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs font-semibold text-slate-500">
+          <span class="flex items-center gap-1.5"><span class="text-emeraldAction font-extrabold">✓</span> App instalável (PWA)</span>
+          <span class="flex items-center gap-1.5"><span class="text-emeraldAction font-extrabold">✓</span> Busca por foto e voz</span>
+          <span class="flex items-center gap-1.5"><span class="text-emeraldAction font-extrabold">✓</span> 100% setor automotivo</span>
+        </div>
+      </div>
+
+      <!-- Mockup Interativo do App -->
+      <div class="lg:col-span-6 flex justify-center relative">
+        <!-- Brilho decorativo -->
+        <div class="absolute inset-0 bg-gradient-to-tr from-cyanTech/20 via-emeraldAction/10 to-transparent rounded-full blur-3xl -z-10"></div>
+
+        <!-- Celular Mockup -->
+        <div class="animate-float w-full max-w-[330px] sm:max-w-[360px] rounded-[2.6rem] bg-petrol p-2.5 shadow-[0_30px_70px_rgba(13,37,47,0.28)] border border-white/10">
+          <div class="rounded-[2.1rem] bg-white overflow-hidden">
+            <!-- Barra superior do celular -->
+            <div class="bg-petrol px-5 py-3 flex items-center justify-between text-white">
+              <span class="text-xs font-extrabold tracking-tight">Só uma <span class="text-emerald-400">Olhadinha</span></span>
+              <span class="px-2 py-0.5 rounded-full bg-white/15 text-[10px] font-bold">Ao vivo</span>
+            </div>
+
+            <!-- Conteúdo do mockup -->
+            <div class="p-4 space-y-3.5">
+              <div class="text-center">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-cyanTech-dark">Busca por Placa</p>
+                <div class="mt-2 mx-auto max-w-[200px] rounded-xl border-2 border-petrol overflow-hidden bg-white shadow-sm">
+                  <div class="bg-[#003399] px-2.5 py-0.5 flex items-center justify-between text-white text-[7px] font-bold">
+                    <span>MERCOSUL</span><span>BRASIL</span>
+                  </div>
+                  <div class="py-1.5 text-center text-xl font-black tracking-[0.12em] text-petrol">
+                    SUO2C26
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card de resultado simulado -->
+              <div class="rounded-2xl bg-ice p-3.5 border border-slate-200/80 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="px-2 py-0.5 rounded-md bg-emeraldAction-soft text-emeraldAction text-[10px] font-extrabold">Identificado</span>
+                  <span class="text-[10px] font-mono font-bold text-slate-400">OEM 51853992</span>
+                </div>
+                <p class="text-sm font-extrabold text-petrol">Chevrolet Onix Premier 1.0 Turbo</p>
+                <p class="text-xs text-slate-500">Pastilha de freio dianteira • 3 marcas compatíveis encontradas</p>
+              </div>
+
+              <!-- Mini Radar -->
+              <div class="rounded-2xl bg-white p-3.5 border border-slate-200 space-y-2">
+                <div class="flex items-center justify-between text-xs font-extrabold text-petrol">
+                  <span>Radar de Preços</span>
+                  <span class="text-emeraldAction">Menor preço</span>
+                </div>
+                <div class="flex items-center justify-between text-xs bg-emeraldAction-soft/70 px-3 py-2 rounded-xl">
+                  <span class="font-bold text-petrol">AutoPeças Central</span>
+                  <span class="font-black text-emeraldAction">R$ 174,90</span>
+                </div>
+                <div class="flex items-center justify-between text-xs bg-ice px-3 py-2 rounded-xl">
+                  <span class="font-semibold text-slate-600">Loja Oficial Online</span>
+                  <span class="font-bold text-petrol">R$ 189,00</span>
+                </div>
+              </div>
+
+              <!-- Botão mockup -->
+              <div class="w-full py-2.5 rounded-xl bg-emeraldAction text-white text-center text-xs font-bold shadow-md">
+                Abrir Ficha Técnica Completa
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card flutuante lateral -->
+        <div class="hidden sm:flex items-center gap-3 absolute -left-2 bottom-16 bg-white px-4 py-3 rounded-2xl shadow-xl border border-slate-100">
+          <div class="w-10 h-10 rounded-xl bg-cyanTech-soft text-cyanTech-dark flex items-center justify-center">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          </div>
+          <div>
+            <p class="text-xs font-extrabold text-petrol">Reconhecimento por Foto</p>
+            <p class="text-[11px] text-slate-500">Aponte a câmera para a peça</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA DE CONFIANÇA / MÉTRICAS -->
+  <section class="bg-petrol text-white py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div>
+        <p class="text-3xl sm:text-4xl font-black text-cyanTech">5 em 1</p>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">Formas inteligentes de busca</p>
+      </div>
+      <div>
+        <p class="text-3xl sm:text-4xl font-black text-emerald-400">30 dias</p>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">Histórico salvo automaticamente</p>
+      </div>
+      <div>
+        <p class="text-3xl sm:text-4xl font-black text-white">100%</p>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">Focado no setor automotivo</p>
+      </div>
+      <div>
+        <p class="text-3xl sm:text-4xl font-black text-cyanTech">R$ 9,90</p>
+        <p class="text-xs sm:text-sm text-slate-300 mt-1">Planos mensais para parceiros</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO FUNCIONA (5 FORMAS DE BUSCAR) -->
+  <section id="como-funciona" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-cyanTech-soft text-cyanTech-dark text-xs font-extrabold uppercase tracking-wider mb-3">
+          Sem erro na compra
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-petrol">
+          Pesquise do jeito que for mais fácil para você
+        </h2>
+        <p class="mt-3 text-slate-600 text-base sm:text-lg">
+          Seja motorista, mecânico ou balconista de autopeças, o Só uma Olhadinha entrega a aplicação exata em poucos toques.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+        <!-- Card 1 -->
+        <div class="p-6 rounded-3xl bg-ice/70 border border-slate-200/80 hover:border-cyanTech transition">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-cyanTech-dark mb-4 shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect width="20" height="12" x="2" y="6" rx="2"/><path d="M6 12h.01M18 12h.01M10 12h4"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-petrol">Busca por Placa</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Digite a placa Mercosul ou antiga e identifique ano, modelo, versão e motorização automaticamente.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="p-6 rounded-3xl bg-ice/70 border border-slate-200/80 hover:border-cyanTech transition">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-emeraldAction mb-4 shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 5v14M8 5v14M12 5v14M17 5v14M21 5v14"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-petrol">Código OEM</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Encontre equivalências diretas entre marcas originais e paralelas premium sem ficar caçando em PDFs.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="p-6 rounded-3xl bg-ice/70 border border-slate-200/80 hover:border-cyanTech transition">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-petrol mb-4 shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-petrol">Seleção por Veículo</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Filtros em cascata completos para carros, motos e caminhões: ano, marca, modelo, versão e motor.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="p-6 rounded-3xl bg-ice/70 border border-slate-200/80 hover:border-cyanTech transition">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-cyanTech-dark mb-4 shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-petrol">Voz Inteligente</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Fale o barulho, o sintoma ou o nome da peça. Ideal para quando você está na oficina com as mãos ocupadas.
+          </p>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="p-6 rounded-3xl bg-ice/70 border border-slate-200/80 hover:border-cyanTech transition">
+          <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-emeraldAction mb-4 shadow-sm">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+          </div>
+          <h3 class="text-lg font-extrabold text-petrol">Foto da Peça</h3>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            Tire uma foto ou envie da galeria para nossa IA identificar a peça, o sistema e possíveis sintomas.
+          </p>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="p-6 rounded-3xl bg-emeraldAction text-white shadow-lg flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-bold mb-3">Exclusivo Só uma Olhadinha</span>
+            <h3 class="text-xl font-extrabold">Garagem & Checklists</h3>
+            <p class="text-sm text-emerald-50 mt-2 leading-relaxed">
+              Guias práticos sem enrolação e checklist de manutenção preventiva por quilometragem (10k a 80k km).
+            </p>
+          </div>
+          <button onclick="openAppAction()" class="mt-5 w-full py-2.5 rounded-xl bg-white text-emeraldAction font-extrabold text-sm hover:bg-emerald-50 transition">
+            Explorar agora
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECURSOS / RADAR DE PREÇOS -->
+  <section id="radar" class="py-20 sm:py-24 bg-ice border-y border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+      <div class="lg:col-span-6 space-y-5 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-emeraldAction-soft text-emeraldAction text-xs font-extrabold uppercase tracking-wider">
+          Radar de Preços
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-petrol leading-tight">
+          Compare lojas locais, grandes redes e importados em um só clique.
+        </h2>
+        <p class="text-base text-slate-600 leading-relaxed">
+          Salve qualquer peça no seu <strong>Radar de Preços</strong> e veja na hora onde comprar mais barato — sem precisar abrir 10 abas diferentes no navegador.
+        </p>
+
+        <ul class="space-y-3 pt-2 text-sm sm:text-base font-medium text-petrol">
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 w-6 h-6 rounded-full bg-emeraldAction text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+            <span><strong>1 marca por card:</strong> comparação limpa entre Mopar, Bosch, NGK, Nakata e muito mais.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 w-6 h-6 rounded-full bg-emeraldAction text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+            <span><strong>Parceiros locais no mapa:</strong> encontre a autopeça ou oficina mais próxima de você.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="mt-0.5 w-6 h-6 rounded-full bg-emeraldAction text-white flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+            <span><strong>Ficha técnica completa:</strong> medidas, código EAN, SKU, similares e tabela de aplicação.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Visual Comparador -->
+      <div class="lg:col-span-6 reveal">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200/80 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+            <div>
+              <p class="text-xs font-bold text-slate-400 uppercase">Comparando agora</p>
+              <h3 class="text-lg font-extrabold text-petrol">Pastilha de Freio Dianteira — Bosch</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emeraldAction-soft text-emeraldAction text-xs font-extrabold">3 ofertas</span>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-emeraldAction-soft border border-emeraldAction/30">
+              <div>
+                <p class="font-extrabold text-petrol text-sm">AutoPeças Central <span class="ml-1 px-1.5 py-0.5 rounded bg-petrol text-white text-[10px]">Parceiro</span></p>
+                <p class="text-xs text-slate-600">Retirada hoje • Araraquara - SP</p>
+              </div>
+              <span class="text-lg font-black text-emeraldAction">R$ 174,90</span>
+            </div>
+
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-ice border border-slate-200">
+              <div>
+                <p class="font-bold text-petrol text-sm">Mercado Livre Oficial</p>
+                <p class="text-xs text-slate-500">Entrega Full • Frete grátis</p>
+              </div>
+              <span class="text-lg font-extrabold text-petrol">R$ 189,90</span>
+            </div>
+
+            <div class="flex items-center justify-between p-4 rounded-2xl bg-cyanTech-ice border border-cyanTech/25">
+              <div>
+                <p class="font-bold text-petrol text-sm">AutoParts Global</p>
+                <p class="text-xs text-slate-600">Compra internacional • Consulte prazo</p>
+              </div>
+              <span class="text-lg font-extrabold text-cyanTech-dark">R$ 138,50</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÁREA PARA PARCEIROS (LOJAS, MECÂNICOS, AFILIADOS) -->
+  <section id="parceiros" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-petrol text-white text-xs font-extrabold uppercase tracking-wider mb-3">
+          Ecossistema Automotivo
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-petrol">
+          Faça parte do Só uma Olhadinha e venda mais todos os dias
+        </h2>
+        <p class="mt-3 text-slate-600 text-base sm:text-lg">
+          Conectamos sua empresa a motoristas que já estão procurando exatamente a peça ou o serviço que você oferece.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+        <!-- Lojas -->
+        <div class="rounded-3xl p-7 bg-white border border-slate-200 hover:border-emeraldAction shadow-sm transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-emeraldAction-soft text-emeraldAction text-xs font-extrabold mb-4">Autopeças</span>
+            <h3 class="text-2xl font-black text-petrol">Lojas Parceiras</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Exclusivo para lojas de carros, motos (inclusive elétricas) e caminhões. Cadastre seus produtos e apareça no Radar de Preços.
+            </p>
+          </div>
+          <p class="mt-6 pt-4 border-t border-slate-100 text-sm font-bold text-emeraldAction">A partir de R$ 9,90/mês</p>
+        </div>
+
+        <!-- Mecânicos -->
+        <div class="rounded-3xl p-7 bg-petrol text-white shadow-xl flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-cyanTech/20 text-cyanTech-soft text-xs font-extrabold mb-4">Oficinas</span>
+            <h3 class="text-2xl font-black">Mecânicos</h3>
+            <p class="text-sm text-slate-300 mt-2 leading-relaxed">
+              Seu telefone, endereço e link do Google Maps aparecem direto para quem acabou de pesquisar a peça na sua região.
+            </p>
+          </div>
+          <p class="mt-6 pt-4 border-t border-white/10 text-sm font-bold text-cyanTech-soft">Destaque na sua cidade</p>
+        </div>
+
+        <!-- Afiliados -->
+        <div class="rounded-3xl p-7 bg-white border border-slate-200 hover:border-cyanTech shadow-sm transition flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-cyanTech-soft text-cyanTech-dark text-xs font-extrabold mb-4">Indicação</span>
+            <h3 class="text-2xl font-black text-petrol">Afiliados</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              Indique lojas, oficinas e motoristas com seu link exclusivo e acompanhe seus ganhos recorrentes na plataforma.
+            </p>
+          </div>
+          <p class="mt-6 pt-4 border-t border-slate-100 text-sm font-bold text-cyanTech-dark">Renda recorrente</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="recursos" class="py-16 sm:py-24 bg-white px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto rounded-[2.5rem] bg-gradient-to-br from-petrol via-[#103240] to-emeraldAction p-8 sm:p-14 text-center text-white shadow-2xl relative overflow-hidden reveal">
+      <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-cyanTech/20 blur-3xl"></div>
+      <div class="relative z-10 max-w-2xl mx-auto space-y-5">
+        <h2 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+          Pronto para nunca mais comprar a peça errada?
+        </h2>
+        <p class="text-base sm:text-lg text-slate-200">
+          Abra o Só uma Olhadinha agora mesmo no navegador ou instale como aplicativo no seu celular em segundos.
+        </p>
+        <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button onclick="openAppAction()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-petrol hover:bg-ice font-extrabold text-base shadow-lg transition active:scale-95">
+            Abrir o Aplicativo Só uma Olhadinha
+          </button>
+          <a href="#topo" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-base border border-white/20 transition">
+            Voltar ao topo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-petrol-dark text-slate-400 py-10 border-t border-white/5">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="flex items-center gap-2 font-extrabold text-white">
+        <span>Só uma <span class="text-emerald-400">Olhadinha</span></span>
+        <span class="text-slate-500 font-normal">© 2026 — Todos os direitos reservados</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#como-funciona" class="hover:text-white transition">Como funciona</a>
+        <a href="#radar" class="hover:text-white transition">Radar</a>
+        <a href="#parceiros" class="hover:text-white transition">Parceiros</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NOTIFICAÇÃO SUTIL -->
+  <div id="site-toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-petrol text-white text-sm font-semibold shadow-2xl border border-white/10">
+    Abrindo o login do Só uma Olhadinha...
+  </div>
+
+  <script>
+    // Animação de entrada ao rolar a página
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    // Ação de abrir o login
+    function openAppAction() {
+      const toast = document.getElementById('site-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        window.location.href = '/login.html';
+      }, 400);
+    }
+  </script>
+</body>
+</html>
