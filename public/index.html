@@ -118,9 +118,14 @@
 
       <div class="flex items-center gap-2">
         <button type="button" onclick="openProfileView()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-ice hover:bg-slate-200/70 text-petrol text-xs sm:text-sm font-bold transition" title="Meu Perfil">
-          <span id="header-avatar-badge" class="w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-sm overflow-hidden"></span>
-          <span id="header-user-label">Entrar</span>
-        </button>
+        <span id="header-avatar-badge" class="w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-sm overflow-hidden text-petrol">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </span>
+        <span id="header-user-label">Entrar</span>
+      </button>
       </div>
     </div>
   </header>
@@ -318,10 +323,31 @@
     </div>
   </div>
 
-  <!-- TOAST -->
-  <div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-xl bg-petrol text-white text-sm font-semibold shadow-xl">
-    <span id="toast-text"></span>
+  <!-- MODAL LOGIN / PERFIL -->
+<div id="profile-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-petrol/55 backdrop-blur-sm fade-in">
+  <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl">
+    <div class="flex items-center justify-between">
+      <h3 class="text-xl font-extrabold text-petrol">Entrar na PAD<span class="text-emeraldAction">CAR'S</span></h3>
+      <button type="button" onclick="closeProfileView()" class="text-sm font-bold text-slate-500 hover:text-petrol">Fechar</button>
+    </div>
+
+    <p class="text-sm text-slate-600">Acesse sua conta para salvar veículos e histórico de peças pesquisadas.</p>
+
+    <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+      <div>
+        <label for="login-email" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">E-mail</label>
+        <input id="login-email" type="email" required placeholder="seuemail@exemplo.com" class="w-full h-12 px-4 rounded-xl bg-ice border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyanTech" />
+      </div>
+      <div>
+        <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Senha</label>
+        <input id="login-password" type="password" required placeholder="••••••••" class="w-full h-12 px-4 rounded-xl bg-ice border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyanTech" />
+      </div>
+      <button type="submit" class="w-full py-3.5 rounded-xl bg-emeraldAction hover:bg-emeraldAction-hover text-white font-bold text-sm transition">
+        Entrar
+      </button>
+    </form>
   </div>
+</div>
 
   <script>
     /**
@@ -542,19 +568,22 @@
     }
 
     function openProfileView() {
-      showToast('Abrindo perfil...');
-    }
+  document.getElementById('profile-modal').classList.remove('hidden');
+}
 
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-      document.querySelectorAll('.cat-btn').forEach(b => b.addEventListener('click', () => populateCategoryData(b.dataset.cat)));
-      document.getElementById('sel-marca').addEventListener('change', onMarcaChange);
-      document.getElementById('sel-modelo').addEventListener('change', onModeloChange);
-      document.getElementById('sel-versao').addEventListener('change', onVersaoChange);
-      document.getElementById('sel-ano').addEventListener('change', onAnoChange);
-      populateCategoryData('carros');
-      switchTab('veiculo');
-    });
+function closeProfileView() {
+  document.getElementById('profile-modal').classList.add('hidden');
+}
+
+function handleLoginSubmit(e) {
+  e.preventDefault();
+  const email = document.getElementById('login-email').value.trim();
+  if (!email) return;
+  const userName = email.split('@')[0];
+  document.getElementById('header-user-label').textContent = userName;
+  closeProfileView();
+  showToast(`Bem-vindo, ${userName}!`);
+}
   </script>
 </body>
 </html>
