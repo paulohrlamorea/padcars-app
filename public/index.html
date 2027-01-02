@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PADCAR'S — Pesquisa Inteligente de Peças</title>
+  <title>Só uma Olhadinha — Pesquisa Inteligente de Peças</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
+  <!-- PWA & Ícones -->
   <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-lupa.png" />
+  <link rel="apple-touch-icon" href="/favicon-lupa.png" />
   <meta name="theme-color" content="#0D252F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="apple-touch-icon" href="/icon-192.png" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -19,7 +20,7 @@
       });
     }
   </script>
-
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -69,23 +70,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .voice-wave span {
-      display: inline-block;
-      width: 4px;
-      height: 16px;
-      border-radius: 9999px;
-      background-color: #0EA5E9;
-      animation: wave 0.9s infinite ease-in-out;
-    }
-    .voice-wave span:nth-child(2) { animation-delay: 0.15s; height: 22px; }
-    .voice-wave span:nth-child(3) { animation-delay: 0.3s; height: 28px; }
-    .voice-wave span:nth-child(4) { animation-delay: 0.45s; height: 20px; }
-    .voice-wave span:nth-child(5) { animation-delay: 0.6s; height: 14px; }
-    @keyframes wave {
-      0%, 100% { transform: scaleY(0.45); opacity: 0.6; }
-      50% { transform: scaleY(1.15); opacity: 1; }
-    }
-
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -107,25 +91,32 @@
 </head>
 <body class="min-h-screen flex flex-col bg-white text-petrol selection:bg-cyanTech/20 selection:text-petrol">
 
-  <!-- HEADER MINIMALISTA — LOGO SOMENTE EM TEXTO -->
+  <!-- HEADER -->
   <header class="w-full border-b border-slate-100 bg-white/90 backdrop-blur-md sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <button onclick="showHome()" class="flex items-center gap-1 group focus:outline-none" aria-label="Ir para o início">
-        <span class="text-2xl font-extrabold tracking-tight text-petrol leading-none group-hover:opacity-90 transition">
-          PAD<span class="text-emeraldAction">CAR'S</span><span class="inline-block w-2 h-2 rounded-full bg-cyanTech ml-0.5 align-baseline"></span>
-        </span>
+      <button type="button" onclick="showHome()" class="flex items-center gap-2.5 group focus:outline-none" aria-label="Ir para o início">
+        <img
+          src="./favicon-lupa.png"
+          alt="Lupa Só uma Olhadinha"
+          class="h-9 w-9 object-contain sm:hidden"
+        />
+        <img
+          src="./logo-horizontal.png"
+          alt="Só uma Olhadinha — Pesquisa Inteligente de Peças"
+          class="hidden sm:block h-10 w-auto object-contain"
+        />
       </button>
 
       <div class="flex items-center gap-2">
         <button type="button" onclick="openProfileView()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-ice hover:bg-slate-200/70 text-petrol text-xs sm:text-sm font-bold transition" title="Meu Perfil">
-        <span id="header-avatar-badge" class="w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-sm overflow-hidden text-petrol">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
-            <circle cx="12" cy="7" r="4"/>
-          </svg>
-        </span>
-        <span id="header-user-label">Entrar</span>
-      </button>
+          <span id="header-avatar-badge" class="w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center shadow-sm overflow-hidden text-petrol">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </span>
+          <span id="header-user-label">Entrar</span>
+        </button>
       </div>
     </div>
   </header>
@@ -143,25 +134,25 @@
 
     <section class="max-w-4xl mx-auto px-4 sm:px-6">
       <div class="flex items-center sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-3" role="tablist" aria-label="Métodos de busca">
-        <button data-tab="veiculo" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-petrol text-white shadow-md" role="tab" aria-selected="true">
+        <button type="button" data-tab="veiculo" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-petrol text-white shadow-md" role="tab" aria-selected="true">
           Veículo
         </button>
-        <button data-tab="oem" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-white text-slate-600 border border-slate-200 hover:border-cyanTech/50 hover:text-petrol" role="tab" aria-selected="false">
+        <button type="button" data-tab="oem" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-white text-slate-600 border border-slate-200 hover:border-cyanTech/50 hover:text-petrol" role="tab" aria-selected="false">
           OEM
         </button>
-        <button data-tab="peca" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-white text-slate-600 border border-slate-200 hover:border-cyanTech/50 hover:text-petrol" role="tab" aria-selected="false">
+        <button type="button" data-tab="peca" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-white text-slate-600 border border-slate-200 hover:border-cyanTech/50 hover:text-petrol" role="tab" aria-selected="false">
           Peça
         </button>
-        <button data-tab="placa" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-white text-slate-600 border border-slate-200 hover:border-cyanTech/50 hover:text-petrol" role="tab" aria-selected="false">
+        <button type="button" data-tab="placa" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-white text-slate-600 border border-slate-200 hover:border-cyanTech/50 hover:text-petrol" role="tab" aria-selected="false">
           Placa
         </button>
-        <button data-tab="geral" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-white text-slate-600 border border-slate-200 hover:border-cyanTech/50 hover:text-petrol" role="tab" aria-selected="false">
+        <button type="button" data-tab="geral" class="tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all duration-200 bg-white text-slate-600 border border-slate-200 hover:border-cyanTech/50 hover:text-petrol" role="tab" aria-selected="false">
           Geral
         </button>
       </div>
 
       <div class="bg-white rounded-3xl shadow-[0_12px_40px_rgba(13,37,47,0.06)] border border-slate-100 p-5 sm:p-8 transition-all">
-        <!-- ABA 1: VEÍCULO (Árvore rígida: Marca → Modelo → Versão → Ano → Motor) -->
+        <!-- ABA 1: VEÍCULO -->
         <div id="tab-veiculo" class="tab-panel fade-in">
           <div class="mb-6">
             <h2 class="text-sm font-bold uppercase tracking-wider text-petrol/70 mb-3">Classificação</h2>
@@ -290,14 +281,12 @@
     </section>
   </main>
 
-  <!-- TELA DEDICADA DE PESQUISA (LOGO SOMENTE EM TEXTO) -->
+  <!-- TELA DEDICADA DE PESQUISA -->
   <section id="search-results-view" class="hidden fixed inset-0 z-40 bg-ice overflow-y-auto fade-in">
     <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <button type="button" onclick="closeSearchResultsView()" class="flex items-center gap-1 focus:outline-none">
-          <span class="text-xl font-extrabold tracking-tight text-petrol leading-none">
-            PAD<span class="text-emeraldAction">CAR'S</span><span class="inline-block w-1.5 h-1.5 rounded-full bg-cyanTech ml-0.5 align-baseline"></span>
-          </span>
+        <button type="button" onclick="closeSearchResultsView()" class="flex items-center gap-2 focus:outline-none">
+          <img src="./logo-horizontal.png" alt="Só uma Olhadinha" class="h-8 w-auto object-contain" />
         </button>
         <button type="button" onclick="closeSearchResultsView()" class="px-3.5 py-2 rounded-xl bg-ice text-petrol text-xs font-bold">Voltar</button>
       </div>
@@ -319,78 +308,91 @@
       <p id="popup-vehicle-subtitle" class="text-sm text-slate-600"></p>
       <div id="popup-specs-grid" class="grid grid-cols-2 gap-2.5"></div>
       <input id="popup-part-input" type="text" placeholder="Ex: pastilha de freio dianteira..." class="w-full h-12 px-4 rounded-xl bg-ice border border-slate-200 text-sm" />
-      <button type="button" onclick="executeVehiclePartSearch()" class="w-full py-3 rounded-xl bg-emeraldAction text-white font-bold text-sm">Pesquisar peça</button>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button type="button" onclick="executeVehiclePartSearch()" class="w-full py-3 rounded-xl bg-emeraldAction hover:bg-emeraldAction-hover text-white font-bold text-sm transition">
+          Pesquisar peça
+        </button>
+        <button type="button" onclick="enviarParaWhatsApp()" class="w-full py-3 rounded-xl bg-petrol hover:bg-petrol-light text-white font-bold text-sm transition">
+          Consultar no WhatsApp
+        </button>
+      </div>
     </div>
   </div>
 
   <!-- MODAL LOGIN / PERFIL -->
-<div id="profile-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-petrol/55 backdrop-blur-sm fade-in">
-  <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl">
-    <div class="flex items-center justify-between">
-      <h3 class="text-xl font-extrabold text-petrol">Entrar na PAD<span class="text-emeraldAction">CAR'S</span></h3>
-      <button type="button" onclick="closeProfileView()" class="text-sm font-bold text-slate-500 hover:text-petrol">Fechar</button>
+  <div id="profile-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-petrol/55 backdrop-blur-sm fade-in">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold text-petrol">Entrar na Só uma Olhadinha</h3>
+        <button type="button" onclick="closeProfileView()" class="text-sm font-bold text-slate-500 hover:text-petrol">Fechar</button>
+      </div>
+
+      <p class="text-sm text-slate-600">Acesse sua conta para salvar veículos e histórico de peças pesquisadas.</p>
+
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label for="login-email" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">E-mail</label>
+          <input id="login-email" type="email" required placeholder="seuemail@exemplo.com" class="w-full h-12 px-4 rounded-xl bg-ice border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyanTech" />
+        </div>
+        <div>
+          <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Senha</label>
+          <input id="login-password" type="password" required placeholder="••••••••" class="w-full h-12 px-4 rounded-xl bg-ice border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyanTech" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-emeraldAction hover:bg-emeraldAction-hover text-white font-bold text-sm transition">
+          Entrar
+        </button>
+      </form>
     </div>
-
-    <p class="text-sm text-slate-600">Acesse sua conta para salvar veículos e histórico de peças pesquisadas.</p>
-
-    <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
-      <div>
-        <label for="login-email" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">E-mail</label>
-        <input id="login-email" type="email" required placeholder="seuemail@exemplo.com" class="w-full h-12 px-4 rounded-xl bg-ice border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyanTech" />
-      </div>
-      <div>
-        <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Senha</label>
-        <input id="login-password" type="password" required placeholder="••••••••" class="w-full h-12 px-4 rounded-xl bg-ice border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyanTech" />
-      </div>
-      <button type="submit" class="w-full py-3.5 rounded-xl bg-emeraldAction hover:bg-emeraldAction-hover text-white font-bold text-sm transition">
-        Entrar
-      </button>
-    </form>
   </div>
-</div>
+
+  <!-- TOAST DE AVISO -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-petrol text-white text-sm font-semibold shadow-lg">
+    <span id="toast-text"></span>
+  </div>
 
   <script>
-    /**
-     * Se você usar bundler (Vite/Next), pode importar de 'src/data/vehicles.js':
-     * export const VEHICLE_DB = { carros: { Marca: { Modelo: { Versao: { Ano: ['Motor'] } } } } };
-     */
+    const APP_CONFIG = {
+      brandName: 'Só uma Olhadinha',
+      whatsappNumber: '5516988349380',
+    };
+
     const VEHICLE_DB = {
       carros: {
         Fiat: {
           Punto: {
             'T-Jet': { '2015': ['1.4 16V Turbo'], '2016': ['1.4 16V Turbo'] },
-            Attractive: { '2014': ['1.4 8V Fire'], '2015': ['1.4 8V Fire'] }
+            Attractive: { '2014': ['1.4 8V Fire'], '2015': ['1.4 8V Fire'] },
           },
           Argo: {
-            Trekking: { '2022': ['1.3 Firefly'], '2023': ['1.3 Firefly'] }
-          }
+            Trekking: { '2022': ['1.3 Firefly'], '2023': ['1.3 Firefly'] },
+          },
         },
         Volkswagen: {
           Polo: {
             Highline: { '2023': ['1.0 200 TSI'], '2024': ['1.0 200 TSI'] },
-            Track: { '2024': ['1.0 MPI'] }
-          }
+            Track: { '2024': ['1.0 MPI'] },
+          },
         },
         Chevrolet: {
           Onix: {
-            Premier: { '2025': ['1.0 Turbo'], '2026': ['1.0 Turbo'] }
-          }
-        }
+            Premier: { '2025': ['1.0 Turbo'], '2026': ['1.0 Turbo'] },
+          },
+        },
       },
       motos: {
         Honda: {
           'CB 300F Twister': {
-            ABS: { '2024': ['300cc'] }
-          }
-        }
+            ABS: { '2024': ['300cc'] },
+          },
+        },
       },
       caminhoes: {
         Scania: {
           'R 450': {
-            '6x2 Highline': { '2022': ['13L Diesel'] }
-          }
-        }
-      }
+            '6x2 Highline': { '2022': ['13L Diesel'] },
+          },
+        },
+      },
     };
 
     let currentCategory = 'carros';
@@ -409,6 +411,7 @@
       document.getElementById(`tab-${tabName}`)?.classList.remove('hidden');
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const active = btn.dataset.tab === tabName;
+        btn.setAttribute('aria-selected', String(active));
         btn.className = active
           ? 'tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-petrol text-white shadow-md'
           : 'tab-btn flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-white text-slate-600 border border-slate-200 hover:border-cyanTech/50 hover:text-petrol';
@@ -507,8 +510,14 @@
       document.getElementById('popup-vehicle-title').textContent = `${marca} ${modelo} ${versao}`;
       document.getElementById('popup-vehicle-subtitle').textContent = `${motor} • ${ano}`;
       document.getElementById('popup-specs-grid').innerHTML = [
-        ['Marca', marca], ['Modelo', modelo], ['Versão', versao], ['Ano', ano], ['Motor', motor]
-      ].map(([k, v]) => `<div class="p-3 rounded-xl bg-ice"><span class="text-[10px] font-bold uppercase text-slate-400 block">${k}</span><span class="text-sm font-bold">${v}</span></div>`).join('');
+        ['Marca', marca],
+        ['Modelo', modelo],
+        ['Versão', versao],
+        ['Ano', ano],
+        ['Motor', motor],
+      ]
+        .map(([k, v]) => `<div class="p-3 rounded-xl bg-ice"><span class="text-[10px] font-bold uppercase text-slate-400 block">${k}</span><span class="text-sm font-bold">${v}</span></div>`)
+        .join('');
       document.getElementById('result-modal').classList.remove('hidden');
     }
 
@@ -568,22 +577,70 @@
     }
 
     function openProfileView() {
-  document.getElementById('profile-modal').classList.remove('hidden');
-}
+      document.getElementById('profile-modal').classList.remove('hidden');
+    }
 
-function closeProfileView() {
-  document.getElementById('profile-modal').classList.add('hidden');
-}
+    function closeProfileView() {
+      document.getElementById('profile-modal').classList.add('hidden');
+    }
 
-function handleLoginSubmit(e) {
-  e.preventDefault();
-  const email = document.getElementById('login-email').value.trim();
-  if (!email) return;
-  const userName = email.split('@')[0];
-  document.getElementById('header-user-label').textContent = userName;
-  closeProfileView();
-  showToast(`Bem-vindo, ${userName}!`);
-}
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      if (!email) return;
+      const userName = email.split('@')[0];
+      document.getElementById('header-user-label').textContent = userName;
+      closeProfileView();
+      showToast(`Bem-vindo, ${userName}!`);
+    }
+
+    function enviarParaWhatsApp() {
+      const params = new URLSearchParams(window.location.search);
+      const numeroOverride = params.get('wa');
+      const numeroLimpo = String(numeroOverride || APP_CONFIG.whatsappNumber || '').replace(/\D/g, '');
+
+      if (numeroLimpo.length < 12) {
+        return showToast('Configure o número do WhatsApp em APP_CONFIG.whatsappNumber.');
+      }
+
+      const v = activeVehicleData || {};
+      const peca = document.getElementById('popup-part-input')?.value.trim() || '';
+
+      if (!v.marca || !v.modelo) {
+        return showToast('Selecione o veículo primeiro.');
+      }
+
+      const linhas = [
+        `Olá! Vim pelo *${APP_CONFIG.brandName}* e quero consultar uma peça:`,
+        `• *Marca:* ${v.marca}`,
+        `• *Modelo:* ${v.modelo}`,
+      ];
+
+      if (v.versao) linhas.push(`• *Versão:* ${v.versao}`);
+      if (v.ano) linhas.push(`• *Ano:* ${v.ano}`);
+      if (v.motor) linhas.push(`• *Motor:* ${v.motor}`);
+      if (peca) linhas.push(`• *Peça:* ${peca}`);
+
+      const url = `https://wa.me/${numeroLimpo}?text=${encodeURIComponent(linhas.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      populateCategoryData('carros');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => populateCategoryData(btn.dataset.cat));
+      });
+
+      document.getElementById('sel-marca')?.addEventListener('change', onMarcaChange);
+      document.getElementById('sel-modelo')?.addEventListener('change', onModeloChange);
+      document.getElementById('sel-versao')?.addEventListener('change', onVersaoChange);
+      document.getElementById('sel-ano')?.addEventListener('change', onAnoChange);
+    });
   </script>
 </body>
 </html>
