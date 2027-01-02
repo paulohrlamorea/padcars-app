@@ -6,11 +6,14 @@
   <title>Só uma Olhadinha — Pesquisa Inteligente de Peças</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <!-- PWA & Ícones -->
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-lupa.png" />
   <link rel="apple-touch-icon" href="/favicon-lupa.png" />
   <meta name="theme-color" content="#0D252F" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <script>
@@ -96,12 +99,12 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <button type="button" onclick="showHome()" class="flex items-center gap-2.5 group focus:outline-none" aria-label="Ir para o início">
         <img
-          src="./favicon-lupa.png"
+          src="/favicon-lupa.png"
           alt="Lupa Só uma Olhadinha"
           class="h-9 w-9 object-contain sm:hidden"
         />
         <img
-          src="./logo-horizontal.png"
+          src="/logo-horizontal.png"
           alt="Só uma Olhadinha — Pesquisa Inteligente de Peças"
           class="hidden sm:block h-10 w-auto object-contain"
         />
@@ -286,7 +289,7 @@
     <div class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <button type="button" onclick="closeSearchResultsView()" class="flex items-center gap-2 focus:outline-none">
-          <img src="./logo-horizontal.png" alt="Só uma Olhadinha" class="h-8 w-auto object-contain" />
+          <img src="/logo-horizontal.png" alt="Só uma Olhadinha" class="h-8 w-auto object-contain" />
         </button>
         <button type="button" onclick="closeSearchResultsView()" class="px-3.5 py-2 rounded-xl bg-ice text-petrol text-xs font-bold">Voltar</button>
       </div>
@@ -351,6 +354,14 @@
     </div>
   </div>
 
+  <!-- RODAPÉ -->
+  <footer class="w-full border-t border-slate-100 bg-white py-4 text-center text-xs text-slate-500">
+    <span>Só uma Olhadinha</span> •
+    <a href="/privacidade.html" class="underline font-semibold text-petrol hover:text-emeraldAction">
+      Política de Privacidade
+    </a>
+  </footer>
+
   <!-- TOAST DE AVISO -->
   <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-petrol text-white text-sm font-semibold shadow-lg">
     <span id="toast-text"></span>
@@ -360,7 +371,14 @@
     const APP_CONFIG = {
       brandName: 'Só uma Olhadinha',
       whatsappNumber: '5516988349380',
+      supabaseUrl: '',
+      supabaseAnonKey: '',
     };
+
+    const supabaseClient =
+      window.supabase && APP_CONFIG.supabaseUrl && APP_CONFIG.supabaseAnonKey
+        ? window.supabase.createClient(APP_CONFIG.supabaseUrl, APP_CONFIG.supabaseAnonKey)
+        : null;
 
     const VEHICLE_DB = {
       carros: {
@@ -501,6 +519,16 @@
       motores.forEach(mot => selMotor.add(new Option(mot, mot)));
     }
 
+    function renderSearchResults(title, badgeText, subtitleText) {
+      document.getElementById('sr-vehicle-badge').textContent = badgeText;
+      document.getElementById('sr-products-list').innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5">
+          <h3 class="font-extrabold text-petrol">${title}</h3>
+          <p class="text-sm text-slate-600 mt-1">${subtitleText}</p>
+        </div>`;
+      document.getElementById('search-results-view').classList.remove('hidden');
+    }
+
     function handleVehicleSearch() {
       const marca = document.getElementById('sel-marca').value;
       const modelo = document.getElementById('sel-modelo').value;
@@ -535,13 +563,8 @@
       const q = document.getElementById('popup-part-input').value.trim() || 'Peças compatíveis';
       closeResultModal();
       const v = activeVehicleData || {};
-      document.getElementById('sr-vehicle-badge').textContent = `${v.marca || ''} ${v.modelo || ''} ${v.versao || ''} ${v.ano || ''} ${v.motor || ''}`.trim();
-      document.getElementById('sr-products-list').innerHTML = `
-        <div class="bg-white rounded-2xl border border-slate-200 p-5">
-          <h3 class="font-extrabold text-petrol">${q}</h3>
-          <p class="text-sm text-slate-600 mt-1">Compatível apenas com a árvore selecionada acima.</p>
-        </div>`;
-      document.getElementById('search-results-view').classList.remove('hidden');
+      const badge = `${v.marca || ''} ${v.modelo || ''} ${v.versao || ''} ${v.ano || ''} ${v.motor || ''}`.trim();
+      renderSearchResults(q, badge, 'Compatível apenas com a árvore selecionada acima.');
     }
 
     function closeSearchResultsView() {
@@ -551,13 +574,13 @@
     function handleSimpleSearch(type, id) {
       const val = document.getElementById(id).value.trim();
       if (!val) return showToast(`Preencha o campo de ${type}.`);
-      showToast(`Buscando ${type}: ${val}`);
+      renderSearchResults(`${type}: ${val}`, `Busca por ${type}`, 'Resultados filtrados para o termo informado.');
     }
 
     function handleGeralSearch() {
       const val = document.getElementById('input-geral').value.trim();
       if (!val) return showToast('Descreva a peça ou o sintoma.');
-      showToast(`Analisando: ${val}`);
+      renderSearchResults(val, 'Busca Inteligente', 'Sugestões iniciais com base na descrição informada.');
     }
 
     function toggleVoice() {
@@ -590,10 +613,30 @@
       document.getElementById('profile-modal').classList.add('hidden');
     }
 
-    function handleLoginSubmit(e) {
+    async function syncAuthUI() {
+      if (!supabaseClient) return;
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      const email = session?.user?.email;
+      document.getElementById('header-user-label').textContent = email ? email.split('@')[0] : 'Entrar';
+    }
+
+    async function handleLoginSubmit(e) {
       e.preventDefault();
       const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
       if (!email) return;
+
+      if (supabaseClient) {
+        let { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) {
+          ({ data, error } = await supabaseClient.auth.signUp({ email, password }));
+        }
+        if (error) return showToast(error.message);
+        closeProfileView();
+        await syncAuthUI();
+        return showToast(`Conectado: ${data.user?.email || email}`);
+      }
+
       const userName = email.split('@')[0];
       document.getElementById('header-user-label').textContent = userName;
       closeProfileView();
@@ -633,6 +676,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       populateCategoryData('carros');
+      syncAuthUI();
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -647,14 +691,6 @@
       document.getElementById('sel-versao')?.addEventListener('change', onVersaoChange);
       document.getElementById('sel-ano')?.addEventListener('change', onAnoChange);
     });
-
-    <footer class="w-full border-t border-slate-100 bg-white py-4 text-center text-xs text-slate-500">
-      <span>Só uma Olhadinha</span> •
-      <a href="/privacidade.html" class="underline font-semibold text-petrol hover:text-emeraldAction">
-        Política de Privacidade
-      </a>
-    </footer>
-    
   </script>
 </body>
 </html>
