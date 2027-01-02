@@ -341,6 +341,12 @@
         <button type="submit" class="w-full py-3.5 rounded-xl bg-emeraldAction hover:bg-emeraldAction-hover text-white font-bold text-sm transition">
           Entrar
         </button>
+        <p class="text-[11px] text-slate-500 text-center">
+          Ao continuar, você concorda com a
+          <a href="/privacidade.html" class="underline font-semibold text-petrol hover:text-emeraldAction">
+            Política de Privacidade (LGPD)
+          </a>.
+        </p>
       </form>
     </div>
   </div>
@@ -641,6 +647,14 @@
       document.getElementById('sel-versao')?.addEventListener('change', onVersaoChange);
       document.getElementById('sel-ano')?.addEventListener('change', onAnoChange);
     });
+
+    <footer class="w-full border-t border-slate-100 bg-white py-4 text-center text-xs text-slate-500">
+      <span>Só uma Olhadinha</span> •
+      <a href="/privacidade.html" class="underline font-semibold text-petrol hover:text-emeraldAction">
+        Política de Privacidade
+      </a>
+    </footer>
+    
   </script>
 </body>
 </html>

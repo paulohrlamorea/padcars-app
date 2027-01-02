@@ -1,9 +1,9 @@
-const CACHE_NAME = 'so-uma-olhadinha-v1';
+const CACHE_NAME = 'so-uma-olhadinha-v2';
 
-// Arquivos essenciais do app que ficam salvos para abrir offline
 const STATIC_ASSETS = [
   '/',
   '/index.html',
+  '/privacidade.html',
   '/manifest.json',
   '/favicon-lupa.png',
   '/logo-horizontal.png',
@@ -81,3 +81,5 @@ self.addEventListener('fetch', (event) => {
     })
   );
 });
+
+
